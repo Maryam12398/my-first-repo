@@ -1,0 +1,38 @@
+<h1>My To-Do List</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Add new task" required>
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+    {% for t in tasks %}
+        <li>{{ t.title }}</li>
+    {% empty %}
+        <li>No tasks yet</li>
+    {% endfor %}
+</ul>
+
+<li>
+    {{ t.title }}
+    {% if t.id %}
+        <a href="{% url 'delete_task' t.id %}">Delete</a>
+    {% endif %}
+</li>
+
+<li>
+    {% if t.completed %}
+        <s>{{ t.title }}</s> ✅
+    {% else %}
+        {{ t.title }}
+        {% if t.id %}
+            <a href="{% url 'complete_task' t.id %}">Complete</a>
+        {% endif %}
+    {% endif %}
+
+    {% if t.id %}
+        <a href="{% url 'delete_task' t.id %}">Delete</a>
+    {% endif %}
+</li>
+
