@@ -1,38 +1,51 @@
-<h1>My To-Do List</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My To-Do List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
 
-<form method="POST">
-    {% csrf_token %}
-    <input type="text" name="title" placeholder="Add new task" required>
-    <button type="submit">Add</button>
-</form>
+    <h1 class="text-primary fw-bold">My To-Do List</h1>
 
-<ul>
-    {% for t in tasks %}
-        <li>{{ t.title }}</li>
-    {% empty %}
-        <li>No tasks yet</li>
-    {% endfor %}
-</ul>
+    <form method="POST" class="d-flex gap-2 mb-3">
+        {% csrf_token %}
+        <input type="text" name="title" class="form-control" placeholder="Add new task" required>
+        <button type="submit" class="btn btn-success">Add</button>
+    </form>
 
-<li>
-    {{ t.title }}
-    {% if t.id %}
-        <a href="{% url 'delete_task' t.id %}">Delete</a>
-    {% endif %}
-</li>
+    <ul class="list-group">
+        {% for t in tasks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
 
-<li>
-    {% if t.completed %}
-        <s>{{ t.title }}</s> ✅
-    {% else %}
-        {{ t.title }}
-        {% if t.id %}
-            <a href="{% url 'complete_task' t.id %}">Complete</a>
-        {% endif %}
-    {% endif %}
+                {% if t.completed %}
+                    <span class="text-decoration-line-through text-muted">{{ t.title }}</span>
+                {% else %}
+                    <span>{{ t.title }}</span>
+                {% endif %}
 
-    {% if t.id %}
-        <a href="{% url 'delete_task' t.id %}">Delete</a>
-    {% endif %}
-</li>
+                <div>
+                    {% if not t.completed %}
+                        <a class="btn btn-sm btn-outline-success" href="{% url 'complete_task' t.id %}">
+                            Complete
+                        </a>
+                    {% endif %}
 
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'update_task' t.id %}">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_task' t.id %}">
+                        Delete
+                    </a>
+                </div>
+
+            </li>
+        {% empty %}
+            <li class="list-group-item">No tasks yet</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
