@@ -9,7 +9,7 @@ def task_list(request):
         Task.objects.create(title=title)
         return redirect('/')
     
-    tasks = Task.objects.all()
+    tasks = Task.objects.order_by('-id')
     return render(request, "todo/task_list.html", {"tasks": tasks})
 
 def delete_task(request,id):
