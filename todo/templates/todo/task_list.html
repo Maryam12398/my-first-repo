@@ -31,18 +31,18 @@
                     {% if not t.completed %}
                         <a class="btn btn-sm btn-outline-success"
                            href="{% url 'complete_task' t.id %}">
-                            ✅ Complete
+                             Complete
                         </a>
                     {% endif %}
 
                     <a class="btn btn-sm btn-outline-primary"
                        href="{% url 'update_task' t.id %}">
-                        ✏️ Edit
+                         Edit
                     </a>
 
                     <a class="btn btn-sm btn-outline-danger"
                        href="{% url 'delete_task' t.id %}">
-                        ❌ Delete
+                         Delete
                     </a>
                 </div>
 
