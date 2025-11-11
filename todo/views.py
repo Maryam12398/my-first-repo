@@ -1,34 +1,38 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, View
 from .models import task as Task
 
-# Create your views here.
 
-def task_list(request):
-    if request.method == 'POST':
-        title = request.POST.get("title")
-        Task.objects.create(title=title)
-        return redirect('/')
-    
-    tasks = Task.objects.order_by('-id')
-    return render(request, "todo/task_list.html", {"tasks": tasks})
+# Show and Add Tasks in one Page
+class TaskListView(CreateView, ListView):
+    model = Task
+    template_name = "todo/task_list.html"
+    fields = ['title']
+    success_url = reverse_lazy('task_list')
+    context_object_name = 'tasks'
+    ordering = ['-id']
 
-def delete_task(request,id):
-    t = get_object_or_404(Task, id =id)
-    t.delete()
-    return redirect('/')
 
-def complete_task(request, id):
-    t = get_object_or_404(Task, id=id)
-    t.completed = True
-    t.save()
-    return redirect('/')
+# Update Task
+class TaskUpdateView(UpdateView):
+    model = Task
+    template_name = "todo/update_task.html"
+    fields = ['title']
+    success_url = reverse_lazy('task_list')
 
-def update_task(request, id):
-    task = get_object_or_404(Task, id=id)
 
-    if request.method == "POST":
-        task.title = request.POST['title']
-        task.save()
-        return redirect('/')
+# Delete Task
+class TaskDeleteView(DeleteView):
+    model = Task
+    success_url = reverse_lazy('task_list')
 
-    return render(request, "todo/update_task.html", {'task':task})
+
+# Complete Task
+class TaskCompleteView(View):
+    def get(self, request, id):
+        t = Task.objects.get(id=id)
+        t.completed = True
+        t.save()
+        return redirect('task_list')
+

@@ -1,9 +1,9 @@
 from django.urls import path
-from . import views
+from .views import TaskListView, TaskDeleteView, TaskCompleteView, TaskUpdateView
 
 urlpatterns = [
-    path('', views.task_list, name= 'task_list'),
-    path('delete/<int:id>/', views.delete_task, name='delete_task'),
-    path('complete/<int:id>/', views.complete_task, name='complete_task'),
-    path('update/<int:id>/', views.update_task, name = 'update_task')
+    path('', TaskListView.as_view(), name='task_list'),
+    path('delete/<int:pk>/', TaskDeleteView.as_view(), name='delete_task'),
+    path('complete/<int:id>/', TaskCompleteView.as_view(), name='complete_task'),
+    path('update/<int:pk>/', TaskUpdateView.as_view(), name='update_task'),
 ]
